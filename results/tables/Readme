@@ -1,5 +1,4 @@
-Here we will Results in tabular format (e.g., CSV, JSON).
-Events with Bad Samples that we removed in preprocessing using injections
+Events with bad samples that we removed in preprocessing using injections
 
 | Event name       | # of bad samples removed |
 | -----------------| --------------- ---------|
