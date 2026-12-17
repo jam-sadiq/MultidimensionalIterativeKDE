@@ -1,4 +1,7 @@
-Python 3
-numpy
-scipy
+numpy>=1.26.4
+scipy>=1.13.1
+matplotlib>=3.9,<3.10
+astropy>=5.1
+h5py
+pandas
 KDEpy

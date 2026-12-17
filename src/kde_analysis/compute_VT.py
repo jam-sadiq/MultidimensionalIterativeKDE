@@ -2,11 +2,11 @@
 # to run use this 
 #python compute_VT.py  --fix_m1 20  --output 2DVTm2Xieff_m1slice_at_20.csv
 #python compute_VT.py  --fix_m2 35  --output 2DVTm1Xieff_m2slice_at_20.csv
-#python compute_VT.py  --fix_Xieff 0.25  --output 2DVTm1m2_m1slice_at_0_25.csv
+#python compute_VT.py  --fix_chieff 0.25  --output 2DVTm1m2_m1slice_at_0_25.csv
 
 
 ######In case we want to run for days 
-# python compute_VT.py --m1points 150 --m2points 150 --Xipoints 100 --output Full3DVTm1m2Xieff.csv
+# python compute_VT.py --m1points 150 --m2points 150 --chieffpoints 100 --output Full3DVTm1m2Xieff.csv
 import os
 import csv
 import h5py as h5
@@ -91,44 +91,3 @@ else:
                 for cfv in cf:
                     VT = pdet.total_sensitive_volume(m1val, m2val, chieff=cfv)
                     writer.writerow([m1val, m2val, cfv, VT])
-
-quit()
-
-#read file and interplote get VT plot 
-import pandas as pd
-import matplotlib.pyplot as plt
-df = pd.read_csv(csv_file)
-m1_vals = np.sort(df['m1'].unique())
-m2_vals = np.sort(df['m2'].unique())
-Xieff_vals = np.sort(df['Xieff'].unique())
-VT_values = np.empty((len(m1_vals), len(m2_vals), len(Xieff_vals)))
-# Fill the 3D array with VT values
-for _, row in df.iterrows():
-    i = np.where(m1_vals == row['m1'])[0][0]
-    j = np.where(m2_vals == row['m2'])[0][0]
-    k = np.where(Xieff_vals == row['Xieff'])[0][0]
-    VT_values[i, j, k] = row['VT']/1e9  #Gpc^3
-
-
-interp_VT = RegularGridInterpolator((m1_vals, m2_vals, Xieff_vals), VT)
-m2_query = np.logspace(np.log10(5), np.log10(105), 150)  # More resolution
-Xieff_query = np.linspace(-1, 1, 100)
-
-# Meshgrid for interpolation
-M2q, XIEFFq = np.meshgrid(m2_query, Xieff_query, indexing='ij')
-query_points = np.array([np.full(M2q.size, args.fix_m1) ,M2q.ravel(), XIEFFq.ravel()]).T
-VT_interpolated = interp_VT(query_points).reshape(M2q.shape)
-
-fig, ax = plt.subplots(111, figsize=(12, 5), constrained_layout=True)
-vmin, vmax = np.nanpercentile(VT_interpolated, [5, 95])  # Avoid extreme outliers
-norm = colors.LogNorm(vmin=max(vmin, 1e-3), vmax=min(vmax, 1e3))  # Avoid 0 or negative values
-c = ax.pcolormesh(M2q, XIEFFq, VT_interpolated, cmap='viridis', norm=norm, shading='auto')
-ax.contour(M2q, XIEFFq, VT_interpolated, levels=10, colors='white', linewidths=0.5, norm=norm)
-
-# Labels & Title
-ax.set_title(f"VT Slice at m2 = {m2_fixed}")
-ax.set_xlabel("m2")
-ax.set_ylabel("Xieff")
-# Colorbar
-fig.colorbar(c, ax=ax, label="VT (Log Scale)")
-plt.show()

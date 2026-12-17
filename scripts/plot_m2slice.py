@@ -1,3 +1,4 @@
+from pathlib import Path
 import matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
@@ -17,7 +18,6 @@ import matplotlib.ticker as ticker
 import matplotlib.patches
 from matplotlib.patches import Rectangle
 import glob
-import deepdish as dd
 
 
 
@@ -42,13 +42,14 @@ rcParams["grid.alpha"] = 0.6
 
 
 #######
-fz = h5.File('/home/jsadiq/Research/J_Ana/cbc_pdet/cbc_pdet/Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
+DATA_DIR = Path(__file__).resolve().parents[1] / 'data' / 'processed'
+fz = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
 dz = fz['randdata']
-f1 = h5.File('/home/jsadiq/Research/J_Ana/cbc_pdet/cbc_pdet/Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
+f1 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
 d1 = f1['randdata']
-f2 = h5.File('/home/jsadiq/Research/J_Ana/cbc_pdet/cbc_pdet/Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
+f2 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
 d2 = f2['randdata']
-f3 = h5.File('/home/jsadiq/Research/J_Ana/cbc_pdet/cbc_pdet/Final_noncosmo_GWTC3_dL_datafile.h5', 'r')#dL
+f3 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_dL_datafile.h5', 'r')#dL
 d3 = f3['randdata']
 #print(d1.keys())
 sampleslists1 = []

@@ -30,11 +30,11 @@ def get_rate_m_oneD(m1_query, m2_query, Rate):
     for xid, m1 in enumerate(m1_query):
         y_valid = m2_query <= m1_query[xid]  # Only accept points with y <= x
         rate_vals = Rate[y_valid, xid]
-        ratem1[xid] = simpson(rate_vals, m2_query[y_valid])
+        ratem1[xid] = simpson(rate_vals, x=m2_query[y_valid])
     for yid, m2 in enumerate(m2_query):
         x_valid = m1_query >= m2_query[yid]  
         rate_vals = Rate[x_valid, yid]
-        ratem2[yid] = simpson(rate_vals, m1_query[x_valid])
+        ratem2[yid] = simpson(rate_vals, x=m1_query[x_valid])
     return ratem1, ratem2
 
 #"""

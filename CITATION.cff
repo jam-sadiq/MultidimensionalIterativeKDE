@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: MultidimensionalIterativeKDE
+type: software
+authors:
+  - family-names: Sadiq
+    given-names: Jam
+repository-code: "https://github.com/jam-sadiq/MultidimensionalIterativeKDE"
+license: GPL-3.0
+preferred-citation:
+  type: article
+  title: "A three-dimensional atlas of the binary black hole population after GWTC-5"
+  authors:
+    - family-names: Dent
+      given-names: Thomas
+    - family-names: Sadiq
+      given-names: Jam
+    - family-names: Lorenzo-Medina
+      given-names: Ana
+    - family-names: "Calderón Bustillo"
+      given-names: Juan
+    - family-names: Lundgren
+      given-names: Andrew
+  year: 2026
+  journal: arXiv
+  url: "https://arxiv.org/abs/2612.27030"

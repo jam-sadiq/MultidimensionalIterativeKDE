@@ -12,7 +12,6 @@ import matplotlib.ticker as ticker
 import matplotlib.patches
 from matplotlib.patches import Rectangle
 import glob
-import deepdish as dd
 
 rcParams["text.usetex"] = True
 rcParams["font.serif"] = "Computer Modern"
@@ -30,7 +29,7 @@ rcParams["grid.linewidth"] = 1.
 rcParams["grid.alpha"] = 0.6
 
 
-with h5py.File('MultidimensionalIterativeKDE/data/public/m1m2xieff_files/KDEgrid_based_finer_VT_data.h5', 'r') as f:
+with h5py.File('data/public/m1m2xieff_files/KDEgrid_based_finer_VT_data.h5', 'r') as f:
     VT = f['VT'][:]
     m1 = f['m1'][:]
     m2 = f['m2'][:]

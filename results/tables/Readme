@@ -1,6 +1,0 @@
-Events with bad samples that we removed in preprocessing using injections
-
-| Event name       | # of bad samples removed |
-| -----------------| --------------- ---------|
-| GW190719_215514  |       3              |
-| GW190805_211137  |       5              |

@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import h5py as h5
@@ -188,12 +189,12 @@ def special_plot_rate(meanxi1, meanxi2, XX, YY, pdet2Dnofilter, CI50):
 
 
 
-path_to_files = '/home/jsadiq/Research/J_Ana/cbc_pdet/cbc_pdet/'
-fz = h5.File(path_to_files+'/Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
+DATA_DIR = Path(__file__).resolve().parents[1] / 'data' / 'processed'
+fz = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
 dz1 = fz['randdata']
-f1 = h5.File(path_to_files+'Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')
+f1 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')
 d1 = f1['randdata']
-f2 = h5.File(path_to_files+'Final_noncosmo_GWTC3_dL_datafile.h5', 'r')
+f2 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_dL_datafile.h5', 'r')
 d2 = f2['randdata']
 medianlist1 = []
 medianlist2 = []
@@ -236,7 +237,7 @@ pdet2D= np.maximum(pdet2Dnofilter, 0.1)
 pdet2Dfilter = frateh5['pdet2Dwithcap'][:]
 #levels = [0.001,0.01,0.1, 0.2, 0.4, 0.5, 0.7, 0.8, 0.9, 1.0] for pdet2Dnofilter
 levels = [0.1, 0.2, 0.4, 0.5, 0.7, 0.8, 0.9, 1.0]
-plot_detection_probability(XX_mesh, YY, pdet2Dfilter, levels=levels)
+plot_detection_probability(XX, YY, pdet2Dfilter, levels=levels)
 
 
 # Now we want average KDE/Rate(incomoving units)

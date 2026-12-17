@@ -24,7 +24,7 @@ rcParams["grid.alpha"] = 0.6
 
 
 
-dict_p = {'m1':'m_1', 'm2':'m_2', 'Xieff':'\chi_{eff}', 'chieff': '\chi_{eff}', 'DL':'D_L', 'logm1':'ln m_1', 'logm2': 'ln m_2', 'alpha':'\alpha'}
+dict_p = {'m1':'m_1', 'm2':'m_2', 'Xieff': r'\chi_{eff}', 'chieff': r'\chi_{eff}', 'DL':'D_L', 'logm1':'ln m_1', 'logm2': 'ln m_2', 'alpha': r'\alpha'}
 ###########
 ############# m1-Xieff plot 2D slice plot
 def get_m1Xieff_at_m2_slice_plot(medianlist_m1, medianlist_xieff, m2_src_grid, m2_target, M1, XIEFF, KDElist, VTinterp,  iterN=1, pathplot='./', plot_name='KDE'):
@@ -61,7 +61,7 @@ def get_m1Xieff_at_m2_slice_plot(medianlist_m1, medianlist_xieff, m2_src_grid, m
     plt.ylabel(r"$\chi_\mathrm{eff}$")
     plt.xlabel(r"$m_\mathrm{1,source} \,[M_\odot]$")
     plt.semilogx()
-    plt.title(r"$m_2 = {0}$".format(m1_target), fontsize=18)
+    plt.title(r"$m_2 = {0}$".format(m2_target), fontsize=18)
     plt.tight_layout()
     #plt.savefig(pathplot+"Average"+plot_name+"m1Xieffatm2_{1}_Iter{0}.png".format(iterN, m2_target))
     #plt.close()

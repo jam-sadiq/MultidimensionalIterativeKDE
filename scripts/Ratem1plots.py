@@ -1,5 +1,6 @@
 #to run use  #10, 20, 25, 50 and 65 are available
 #python  python Ratem1plots.py 65  
+from pathlib import Path
 import sys
 import matplotlib
 import numpy as np
@@ -30,11 +31,12 @@ rcParams.update({
 })
 
 ##################Only medians of m1-m2 and dL needed############
-f1 = h5.File('/home/jxs1805/Research/CITm1dL/PEfiles/Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
+DATA_DIR = Path(__file__).resolve().parents[1] / 'data' / 'processed'
+f1 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
 d1 = f1['randdata']
-f2 = h5.File('/home/jxs1805/Research/CITm1dL/PEfiles/Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
+f2 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
 d2 = f2['randdata']
-f3 = h5.File('/home/jxs1805/Research/CITm1dL/PEfiles/Final_noncosmo_GWTC3_xieff_datafile.h5', 'r')#dL
+f3 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_xieff_datafile.h5', 'r')#dL
 d3 = f3['randdata']
 medianlist1 = f1['initialdata/original_mean'][...]
 sampleslists2 = []

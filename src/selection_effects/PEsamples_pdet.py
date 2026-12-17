@@ -3,6 +3,7 @@ using Code by Ana this script will
 test PDEt for mass and redhsifts
 """
 # we need Ana's main code
+from pathlib import Path
 import o123_class_found_inj_general as u_pdet
 import numpy as np
 import json
@@ -22,7 +23,6 @@ from matplotlib.lines import Line2D
 import matplotlib.ticker as ticker
 from matplotlib.patches import Rectangle
 import glob
-import deepdish as dd
 from matplotlib import rcParams
 rcParams["text.usetex"] = True
 rcParams["font.serif"] = "Computer Modern"
@@ -49,7 +49,7 @@ c = 299792.458 #3e5 #km/s
 omega_m = 0.3065
 cosmo = FlatLambdaCDM(H0=H0, Om0=omega_m)
 
-pathplot = '/home/jam.sadiq/public_html/m1_dL_Analysis_with_SelectionEffects/selection_effects_plots/'
+pathplot = './'
 
 def calculate_pdet_m1m2dL(m1i, m2i, dLiMpc, classcall=g, mass_frame=None):
     """
@@ -105,13 +105,14 @@ with h5.File(injection_file, 'r') as f:
 
 # Calculate min and max for dLp
 min_dLp, max_dLp = min(dLp), max(dLp)
-fz = h5.File('Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
+DATA_DIR = Path(__file__).resolve().parents[2] / 'data' / 'processed'
+fz = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_redshift_datafile.h5', 'r')
 dz = fz['randdata']
-f1 = h5.File('Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
+f1 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m1srcdatafile.h5', 'r')#m1
 d1 = f1['randdata']
-f2 = h5.File('Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
+f2 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_m2srcdatafile.h5', 'r')#m2
 d2 = f2['randdata']
-f3 = h5.File('Final_noncosmo_GWTC3_dL_datafile.h5', 'r')#dL
+f3 = h5.File(DATA_DIR / 'Final_noncosmo_GWTC3_dL_datafile.h5', 'r')#dL
 d3 = f3['randdata']
 print(d1.keys())
 sampleslists1 = []

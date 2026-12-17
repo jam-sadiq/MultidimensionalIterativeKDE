@@ -41,7 +41,7 @@ parser.add_argument('--samples-dl', help='h5 file containing N samples of dL for
 parser.add_argument('--parameter1', help='name of KDE x axis parameter', default='m1')
 parser.add_argument('--parameter2', help='name of KDE y axis parameter', default='m2')
 parser.add_argument('--parameter3', help='name of KDE z axis parameter [can be Xieff, dL]', default='Xieff')
-parser.add_argument('--injectionfile',  help='h5 injection file from GWTC3 public data', default='/home/reed.essick/rates+pop/o3-sensitivity-estimates/LIGO-T2100113-v12/endo3_bbhpop-LIGO-T2100113-v12.hdf5')
+parser.add_argument('--injectionfile',  help='h5 injection file from GWTC3 public data', default='endo3_bbhpop-LIGO-T2100113-v12.hdf5')
 parser.add_argument('--samples-vt', help='h5 file containing VT calculated at each sample')
 # priors 
 #parser.add_argument('--xieff-prior-function', type=str, default='chi_effective_prior_from_isotropic_spins', help='prior function for xieff form priors.py file need to fix this.')
@@ -482,7 +482,7 @@ def get_sliced_data(xx, yy, kde3D,  Xieffgrid, Xieff_sliceval=500):
     KDE_slice = kde3D[:, :, Xieff_index]  # Sliced values of F at the chosen x3
     #Rate_slice = rate3D[:, :, Xieff_index]  # Sliced values of F at the chosen x3
     M1_slice, M2_slice = xx[:, :, Xieff_index], yy[:, :, Xieff_index]  
-    return M1_slice, M2_slice, KDE_slice, Rate_slice
+    return M1_slice, M2_slice, KDE_slice
 
 ### reweighting EM algorithm
 discard = opts.buffer_start   # how many iterations to discard

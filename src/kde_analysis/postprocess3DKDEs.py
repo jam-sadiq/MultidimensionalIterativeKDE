@@ -143,21 +143,6 @@ meanxi3 = np.array(medianlist3)
 sample = np.vstack((meanxi1, meanxi2, meanxi3)).T
 
 ####### to get KDEs we need eval points
-if opts.m1_min is not None and opts.m1_max is not None:
-    xmin, xmax = opts.m1_min, opts.m1_max
-else:
-    xmin, xmax = np.min(flat_samples1), np.max(flat_samples1)
-
-if opts.param2_min is not None and opts.param2_max is not None:
-    ymin, ymax = opts.param2_min, opts.param2_max
-else:
-    ymin, ymax = np.min(flat_samples2) , np.max(flat_samples2)
-
-if opts.param3_min is not None and opts.param3_max is not None:
-    zmin, zmax = opts.param3_min, opts.param3_max
-else:
-    zmin, zmax = np.min(flat_samples3) , np.max(flat_samples3)
-
 # can use opts but for now using fixed
 xmin, xmax = 5, 105  #m1
 ymin, ymax = 5, 105 #m2
