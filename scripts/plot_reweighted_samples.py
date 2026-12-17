@@ -166,7 +166,7 @@ plt.hist(flat_samples3[in_midpeak], bins=50, weights=invt_mid, histtype='step', 
 cfkde = gaussian_kde(flat_samples3[in_midpeak], weights=invt_mid, bw_method=0.2)
 xplot = np.linspace(-0.8, 0.8, 800)
 plt.plot(xplot, cfkde.evaluate(xplot))
-plt.xlabel(r'$\chi_{\rm eff}$ ($27 < m_1 < 49$, $1/VT$ weighted)')
+plt.xlabel(r'$\\chi_{\rm eff}$ ($27 < m_1 < 49$, $1/VT$ weighted)')
 plt.savefig(opts.pathplot+f'rwsample_hist_chieffmidpeak{tag}.png')
 plt.close()
 

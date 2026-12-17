@@ -22,7 +22,6 @@ from matplotlib.lines import Line2D
 import matplotlib.ticker as ticker
 from matplotlib.patches import Rectangle
 import glob
-import deepdish as dd
 from matplotlib import rcParams
 rcParams["text.usetex"] = True
 rcParams["font.serif"] = "Computer Modern"
@@ -49,7 +48,7 @@ c = 299792.458 #3e5 #km/s
 omega_m = 0.3065
 cosmo = FlatLambdaCDM(H0=H0, Om0=omega_m)
 
-pathplot = '/home/jam.sadiq/public_html/m1_dL_Analysis_with_SelectionEffects/selection_effects_plots/del_'
+pathplot = './del_'
 def calculate_pdet_m1m2dL(m1i, m2i, dLiMpc, classcall=g, mass_frame=None):
     """
     Calculate the probability of detection (PDET) given primary mass (m1),
@@ -184,8 +183,8 @@ def pdet_of_m1_dL_marginalized_over_m2(m1i, m_min, dLi, classcall=None):
 def pdet_of_m1_dL_marginalized_over_m2_Efficient_with_simpson(m1_det_grid, m2_det_grid, DL_det_grid, classcall=g, mass_frame='detector'):
     m2_vals = m2_det_grid[0, :, 0]
     PDET = calculate_pdet_m1m2dL(m1_det_grid, m2_det_grid, DL_det_grid, classcall=g, mass_frame='detector')
-    normalization_factor = integrate.simpson(np.ones_like(PDET), m2_vals, axis=1) 
-    pdet_marginalized_over_m2 = integrate.simpson(PDET, m2_vals, axis=1)/normalization_factor
+    normalization_factor = integrate.simpson(np.ones_like(PDET), x=m2_vals, axis=1) 
+    pdet_marginalized_over_m2 = integrate.simpson(PDET, x=m2_vals, axis=1)/normalization_factor
     return pdet_marginalized_over_m2
 
 def pdet_of_m1_dL_powerlawm2_combined(m1i, m_min, dLi, beta=1.26, classcall=g, mass_frame='detector'):
@@ -221,7 +220,7 @@ def m1_dLplot(m1src_grid, DLsrc_grid, pdet_m1_dL, plot_tag='power_law', save_tag
     ax.clabel(contours, fmt='%0.2f', colors='white', fontsize=15)
     cbar = plt.colorbar(mesh, ax=ax)
     cbar.set_label(r'$p_\mathrm{det}$', fontsize=20)
-    ax.set_xlabel('$m_{1, \mathrm{source}}\, [M_\odot]$')
+    ax.set_xlabel(r'$m_{1, \mathrm{source}}\, [M_\odot]$')
     ax.set_ylabel('$d_L$  [Mpc]')
     #note that if we chnage this power in analysis we need to change it in  title  
     ax.set_title(r'$q^{1.26}$', fontsize=20)
@@ -266,8 +265,8 @@ def for_fixed_dL_slicedata(m1_3Dgrid, m2_3Dgrid, dL_3Dgrid, pdet_3Dgrid, fix_dLv
     cbar.set_label(r'$p_\mathrm{det}$')
     
     # Set axis labels
-    ax.set_xlabel('$m_{1, \mathrm{source}}$')
-    ax.set_ylabel('$m_{2, \mathrm{source}}$')
+    ax.set_xlabel(r'$m_{1, \mathrm{source}}$')
+    ax.set_ylabel(r'$m_{2, \mathrm{source}}$')
     # Add a title
     ax.set_title(r'$d_L={0}$ [Mpc]'.format(fix_dLval), fontsize=18)    
     # Display the plot
@@ -338,11 +337,11 @@ m1src_flat, m2src_flat, DLsrc_flat = m1src_3Dgrid.flatten(), m2src_3Dgrid.flatte
 fig = plt.figure(figsize=(10, 8))
 ax = fig.add_subplot(111, projection='3d')
 scatter = ax.scatter(m1src_flat, m2src_flat, DLsrc_flat, c=pdet_3Dflat, cmap='viridis', s=5, norm=LogNorm(vmin=1e-5))
-ax.set_xlabel('$m_{1, \mathrm{source}}$')
-ax.set_ylabel('$m_{2, \mathrm{source}}$')
+ax.set_xlabel(r'$m_{1, \mathrm{source}}$')
+ax.set_ylabel(r'$m_{2, \mathrm{source}}$')
 ax.set_zlabel('$D_L$ [Mpc]')
 cbar = plt.colorbar(scatter, ax=ax, shrink=0.5, aspect=10)
-cbar.set_label('$p_\mathrm{det}$')
+cbar.set_label(r'$p_\mathrm{det}$')
 plt.tight_layout()
 plt.savefig(pathplot+'ThreeDpdet_m1m2dL.png')
 plt.close()

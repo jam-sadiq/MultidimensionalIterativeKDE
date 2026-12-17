@@ -76,7 +76,7 @@ def get_m_Xieff_rate_at_fixed_q(m1grid, m2grid, Xieffgrid, Rate3D, q=1.0):
     q must be <=1  as m2 = q*m1mesh
     """
     M, _ = np.meshgrid(m1grid, Xieffgrid, indexing='ij')
-    m2values = q * M
+    m2_values = q * M
     Rate2Dfixed_q = np.zeros_like(M)
     interpolator = RegularGridInterpolator((m1grid, m2grid, Xieffgrid), Rate3D, bounds_error=False, fill_value=None)
     for ix, m1val in enumerate(m1grid):
@@ -91,11 +91,11 @@ def get_rate_m_oneD(m1_query, m2_query, Rate):
         y_valid = m2_query <= m1_query[xid]  # Only accept points with y <= x
         rate_vals = Rate[y_valid, xid]
         #print(rate_vals, m2_query[y_valid])
-        ratem1[xid] = simpson(rate_vals, m2_query[y_valid])
+        ratem1[xid] = simpson(rate_vals, x=m2_query[y_valid])
     for yid, m2 in enumerate(m2_query):
         x_valid = m1_query >= m2_query[yid]
         rate_vals = Rate[x_valid, yid]
-        ratem2[yid] = simpson(rate_vals,  m1_query[x_valid])
+        ratem2[yid] = simpson(rate_vals, x=m1_query[x_valid])
     return ratem1, ratem2
 
 
@@ -112,13 +112,13 @@ def get_rate_m_Xieff2D(m1_query, m2_query, Rate):
         for xid, m1 in enumerate(m1_query):
             y_valid = m2_query <= m1_query[xid]  # Only accept points with y <= x
             rate_vals = Rate_slice[y_valid, xid]
-            ratem1[xid, i] = simpson(rate_vals, m2_query[y_valid])
+            ratem1[xid, i] = simpson(rate_vals, x=m2_query[y_valid])
 
         # Compute ratem2
         for yid, m2 in enumerate(m2_query):
             x_valid = m1_query >= m2_query[yid]  # Only accept points with y <= x
             rate_vals = Rate_slice[x_valid, yid]
-            ratem2[yid, i] = simpson(rate_vals, m1_query[x_valid])
+            ratem2[yid, i] = simpson(rate_vals, x=m1_query[x_valid])
 
     return ratem1, ratem2
 

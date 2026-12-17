@@ -1,43 +1,35 @@
 [build-system]
-requires = [
-    "oldest-supported-numpy",
-    "setuptools>=42",
-    "wheel",
-    "build",
-    ]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ['gw_pop']
-
 [project]
-name = "gw_pop"
-version = "0.0.1"
-authors = [
-  { name="Jam Sadiq", email="jamlucky.qau@gmail.com" }
-]
-description = "Iterative  reweighting kde for population analysis of binary black holes observed via gravitational waves"
-keywords = ['gravitational waves', 'selection effects', 'population', 'inference', 'compact binary mergers']
+name = "multidimensional-iterative-kde"
+version = "0.1.0"
+description = "Iterative reweighting KDE for the population of binary black holes observed via gravitational waves"
 readme = "README.md"
-requires-python = ">=3."
+requires-python = ">=3.10"
+authors = [{ name = "Jam Sadiq", email = "jamlucky.qau@gmail.com" }]
+keywords = ["gravitational waves", "selection effects", "population inference", "compact binary mergers", "kernel density estimation"]
 classifiers = [
-    "Programming Language :: Python :: 3.9",
-    "License :: OSI Approved :: GNU License",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Topic :: Scientific/Engineering :: Physics",
     "Intended Audience :: Science/Research",
 ]
-
-dependencies = [
-    "KDEpy",
-    "numpy >= 1.26.4",
-    "scipy >= 1.13.1",
-    "matplotlib >= 3.9.0",
-    "h5py",
-    "json",
-    "astropy >= 5.1",
-    ]
+dynamic = ["dependencies"]
 
 [project.urls]
-Repository = "https://github.com/JAMSADIQ/MultidimensionalIterativeKDE.git"
-Issues = "https://github.com/JAMSADIQ/MultidimensionalIterativeKDE.git/issues"
+Repository = "https://github.com/jam-sadiq/MultidimensionalIterativeKDE"
+Issues = "https://github.com/jam-sadiq/MultidimensionalIterativeKDE/issues"
+Paper = "https://arxiv.org/abs/2612.27030"
+
+# The code is run as scripts, so installing only pulls in the dependencies.
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

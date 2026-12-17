@@ -516,7 +516,7 @@ def get_sliced_data(xx, yy, kde3D,  dLgrid, dL_sliceval=500):
     KDE_slice = kde3D[:, :, dL_index]  # Sliced values of F at the chosen x3
     #Rate_slice = rate3D[:, :, dL_index]  # Sliced values of F at the chosen x3
     M1_slice, M2_slice = xx[:, :, dL_index], yy[:, :, dL_index]  
-    return M1_slice, M2_slice, KDE_slice, Rate_slice
+    return M1_slice, M2_slice, KDE_slice
 
 ### reweighting EM algorithm
 Total_Iterations = int(opts.NIterations)

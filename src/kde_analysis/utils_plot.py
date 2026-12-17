@@ -193,9 +193,9 @@ def m_chieff_contour(median_m1, median_chieff, M, CF, medianKDE, timesM=False, i
     prefix = xlabel if timesM else ''  # multiply by m for display
     massunits = r'' if timesM else r'M_\odot^{-1}'
     if plot_name == 'Rate':
-        colorbar_label = r'$'+prefix+r'd \mathcal{R}/d'+xlabel+'d \chi_\mathrm{eff}[\mathrm{Gpc}^{-3} \mathrm{yr}^{-1}'+massunits+']$'
+        colorbar_label = r'$'+prefix+r'd \mathcal{R}/d'+xlabel+r'd \chi_\mathrm{eff}[\mathrm{Gpc}^{-3} \mathrm{yr}^{-1}'+massunits+']$'
     else:
-        colorbar_label = r'$p(' + xlabel + ', \chi_\mathrm{eff})$'
+        colorbar_label = r'$p(' + xlabel + r', \chi_\mathrm{eff})$'
 
     kde_to_plot = medianKDE * M if timesM else medianKDE
     max_density = np.nanmax(kde_to_plot)
@@ -250,7 +250,7 @@ def m1chieff_at_m2_slice(median_m1, median_chieff, m2_src_grid, m2_target, M1, C
 
     cbar = plt.colorbar(pcm, label=colorbar_label)
     #cbar.set_ticks(contourlevels)
-    plt.scatter(median_m1, median_cheff, color='r', marker='+', s=20)
+    plt.scatter(median_m1, median_chieff, color='r', marker='+', s=20)
     plt.ylabel(r"$\chi_\mathrm{eff}$")
     plt.xlabel(r"$" + xlabel + r"\,[M_\odot]$")
     plt.semilogx()
@@ -291,14 +291,14 @@ def m1m2_at_chieff_slice(median_m1, median_m2, chieff_grid, chieff_target, M1, M
     #cbar.set_ticks(contourlevels[:-1])
     plt.fill_between(np.arange(0, 105), np.arange(0, 105), 105, color='white',alpha=1,zorder=50)
     #plt.fill_between(np.arange(0, 50), np.arange(0, 50), 50 , color='white',alpha=1,zorder=100)
-    plt.scatter(medianlist_m1, medianlist_m2, color='r', marker='+', s=20)
+    plt.scatter(median_m1, median_m2, color='r', marker='+', s=20)
     plt.xlabel(r"$m_\mathrm{1} \,[M_\odot]$")
     plt.ylabel(r"$m_\mathrm{2} \,[M_\odot]$")
     plt.tick_params(axis='y', which='both', left=False, right=True, labelleft=False, labelright=True)
     plt.loglog()
     plt.xlim(3, 105)
     plt.ylim(3, 105)
-    plt.title(r"$\chi_\mathrm{{eff}} = {0}$".format(xi_target), fontsize=18)
+    plt.title(r"$\chi_\mathrm{{eff}} = {0}$".format(chieff_target), fontsize=18)
     plt.tight_layout()
     plt.savefig(pathplot+plot_name+f"m1m2_atchieff{chieff_target}_Iter{iterN}.png")
     plt.close()

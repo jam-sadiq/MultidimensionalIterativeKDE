@@ -20,7 +20,6 @@ import matplotlib.ticker as ticker
 import matplotlib.patches
 from matplotlib.patches import Rectangle
 import glob
-import deepdish as dd
 
 
 
