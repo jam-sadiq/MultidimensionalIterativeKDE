@@ -1,4 +1,8 @@
-TODAY=261210_bw0p2_0p15_maxbuf10
+# To be run from ../src/ directory
+# The --injectionfile argument is used for filtering PE samples from a small number of low-SNR events
+# The file can be obtained from https://zenodo.org/records/7890437
+
+TODAY=261208_bw0p15_0p2_maxbuf10
 SAMPLES=GWTC2p1PHEN_GWTC3_GWTC4p1_GWTC5R8_SEED12
 
 nohup python iterative_kde_m1m2chieff_fixbw.py \
@@ -9,8 +13,8 @@ nohup python iterative_kde_m1m2chieff_fixbw.py \
  --pdet-runs o3 o4a1 o4b \
  --pathplot ${TODAY}/ \
  --output-filename ${TODAY}/seed12 \
- --bw-dim1dim2 0.2 \
- --bw-dim3 0.15 \
+ --bw-dim1dim2 0.15 \
+ --bw-dim3 0.2 \
  --n-iterations 7000 \
  --buffer-start 0 \
  --buffer-interval 1000 \

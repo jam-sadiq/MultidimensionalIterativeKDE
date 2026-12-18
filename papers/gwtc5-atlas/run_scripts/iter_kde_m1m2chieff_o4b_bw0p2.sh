@@ -1,3 +1,7 @@
+# To be run from ../src/ directory
+# The --injectionfile argument is used for filtering PE samples from a small number of low-SNR events
+# The file can be obtained from https://zenodo.org/records/7890437
+
 TODAY=261210_bw0p2_0p2_maxbuf10
 SAMPLES=GWTC2p1PHEN_GWTC3_GWTC4p1_GWTC5R8_SEED12
 
