@@ -1,4 +1,6 @@
-# To be run from /bin/ directory
+# To be run in the ../src/ directory
+# The file GW190521_posterior_samples.h5 can be obtained from https://dcc.ligo.org/LIGO-P2000158/public
+# Other IGWN-GWTC hdf5 sample files correspond to public releases for BBH events with FAR < 1/yr.
 
 python get_random_PE.py \
  --rsample 1000 \
